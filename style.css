@@ -38,3 +38,47 @@ header{background:#191620e6;backdrop-filter:blur(5px)}
   .turn-face{padding:24px 23px 42px}.turn-face h2{font-size:25px}.turn-face p{font-size:15px}
   @keyframes leaf-mobile{0%{transform:rotateY(0deg);opacity:1}70%{transform:rotateY(-82deg) translateZ(8px);opacity:.95}100%{transform:rotateY(-94deg);opacity:0}}
 }
+
+/* The search book is a separate screen. Reading uses both real pages. */
+.search-book .search-blank{display:grid;place-items:center}
+.search-ornament{font-size:48px;color:#967b5155;position:relative}
+.search-ornament::before,.search-ornament::after{content:"";position:absolute;top:50%;width:60px;height:1px;background:#9b85665c}
+.search-ornament::before{right:60px}.search-ornament::after{left:60px}
+.search-page{display:flex;align-items:center;justify-content:center;min-height:460px;padding-bottom:36px}
+.search-center{width:100%;max-width:400px;text-align:center}
+.search-center .quill{font-size:54px;height:63px;margin:0;text-align:center;transform:rotate(-18deg)}
+.search-center h2{font-size:clamp(21px,2.4vw,28px);margin:18px 0 26px}
+.search-center .search-form{justify-content:center}
+.search-center input{text-align:center;max-width:360px}
+.search-center button{margin:8px auto 0;min-width:135px}
+.search-book.turning .search-center{visibility:hidden}
+.turn-inscription{text-align:center;margin-top:42%!important;font-size:22px!important;letter-spacing:.02em}
+.reader-book .page.left,.reader-book .page.right{min-height:470px}
+.reader-book .empty-facing .page-label{opacity:.45}
+.return-search{font-size:14px;padding:11px 17px;background:#28232be8;border-color:#a58a55}
+.turn-sheet{animation-timing-function:cubic-bezier(.34,.08,.28,.94)}
+.turn-face{box-shadow:inset 12px 0 20px -12px #80592c66,6px 7px 12px #1c10193d}
+@keyframes leaf-forward{
+  0%{transform:rotateY(0deg);opacity:1}
+  18%{transform:rotateY(-28deg) translateZ(8px)}
+  48%{transform:rotateY(-90deg) translateZ(22px) rotateZ(-1deg)}
+  78%{transform:rotateY(-147deg) translateZ(8px);opacity:1}
+  96%{transform:rotateY(-176deg);opacity:1}
+  100%{transform:rotateY(-178deg);opacity:.02}
+}
+@media(max-width:680px){
+  .search-book .search-blank{display:none}.search-page{min-height:390px;border-radius:3px!important}
+  .search-center .quill{font-size:47px;height:52px}
+  .reader-book .page.left,.reader-book .page.right{min-height:235px}
+  .reader-book .empty-facing{display:none}
+  .turn-layer{overflow:visible;z-index:9}
+  .turn-sheet{animation-name:leaf-mobile}
+  @keyframes leaf-mobile{0%{transform:rotateY(0deg);opacity:1}58%{transform:rotateY(-68deg) translateZ(11px);opacity:1}90%{transform:rotateY(-91deg);opacity:.6}100%{transform:rotateY(-99deg);opacity:0}}
+}
+.turn-sheet{will-change:transform}
+.turn-face.front::after{background:linear-gradient(90deg,#4e2f231a,transparent 21%,transparent 60%,#946a3e30 90%,#fff0cd90 98%,#76502a45)}
+.turn-face.back::after{background:linear-gradient(90deg,#6a402a42,#d9b98818 20%,transparent 51%,#76522b22)}
+@media(max-width:680px){
+  .turn-layer{overflow:hidden}
+  @keyframes leaf-mobile{0%{transform:perspective(700px) rotateY(0deg);opacity:1}46%{transform:perspective(700px) rotateY(-44deg) translateZ(18px) rotateZ(-1.1deg);opacity:1}85%{transform:perspective(700px) rotateY(-83deg) translateZ(6px);opacity:1}100%{transform:perspective(700px) rotateY(-95deg);opacity:0}}
+}
