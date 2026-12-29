@@ -11,3 +11,30 @@ header{background:#191620e6;backdrop-filter:blur(5px)}
 .workspace-head h1,.eyebrow,.hero>p,.hero .hint,footer,.status,.book-controls span{text-shadow:0 1px 4px #100c15,0 1px 10px #100c15}
 .hero .cover{box-shadow:14px 17px 0 -6px #b6a585,17px 21px 0 -9px #6e503a,0 25px 90px #000b}
 @media(max-width:680px){body::before{background-position:35% center}body::after{background:linear-gradient(180deg,rgba(20,16,26,.38),rgba(20,16,26,.4) 55%,rgba(20,16,26,.74))}}
+
+/* Two-sided paper leaf: front, reverse, moving spine shadow and settling edge. */
+.book.turning{perspective:1800px}
+.book.turning>.page.right{animation:none}
+.turn-layer{position:absolute;z-index:9;pointer-events:none;perspective:1600px;perspective-origin:0% 48%;transform-style:preserve-3d}
+.turn-sheet{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;animation:leaf-forward var(--turn-duration,480ms) cubic-bezier(.3,.08,.22,1) both}
+.turn-sheet.reverse-turn{animation-direction:reverse}
+.turn-face{position:absolute;inset:0;padding:36px clamp(20px,3.5vw,48px) 62px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:radial-gradient(ellipse at 40% 20%,#f4e8cc,#d9c6a2);color:var(--ink);box-shadow:inset 15px 0 22px -18px #63472c,4px 4px 7px #0005;border-radius:0 3px 3px 0}
+.turn-face.front::after,.turn-face.back::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#4e2f231f,transparent 16%,transparent 75%,#8f6c442b 93%,#f8e5b988)}
+.turn-face.back{transform:rotateY(180deg);border-radius:3px 0 0 3px;background:radial-gradient(ellipse at 70% 20%,#ecdcbc,#cdb58c);box-shadow:inset -17px 0 24px -18px #63472c,3px 5px 8px #0004}
+.turn-face h2{font-size:clamp(22px,3vw,31px);font-weight:500;line-height:1.4;margin:8px 0 22px}
+.turn-face p{font-size:16px;line-height:2.05;margin:0 0 15px;white-space:pre-wrap;overflow-wrap:break-word}
+.turn-face .number{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#826b4c;font-size:11px;letter-spacing:.15em}
+.turn-paper-line{position:absolute;inset:34px 35px auto;height:1px;background:#9b85664d}
+@keyframes leaf-forward{
+  0%{transform:rotateY(0deg) translateZ(1px);filter:brightness(1);opacity:1}
+  18%{transform:rotateY(-32deg) translateZ(8px);filter:brightness(.98)}
+  49%{transform:rotateY(-94deg) translateZ(18px) rotateZ(-.8deg);filter:brightness(.86)}
+  82%{transform:rotateY(-158deg) translateZ(6px);filter:brightness(.93);opacity:1}
+  100%{transform:rotateY(-178deg) translateZ(1px);filter:brightness(1);opacity:.12}
+}
+@media(max-width:680px){
+  .turn-layer{overflow:hidden;perspective:900px}
+  .turn-sheet{animation-name:leaf-mobile}
+  .turn-face{padding:24px 23px 42px}.turn-face h2{font-size:25px}.turn-face p{font-size:15px}
+  @keyframes leaf-mobile{0%{transform:rotateY(0deg);opacity:1}70%{transform:rotateY(-82deg) translateZ(8px);opacity:.95}100%{transform:rotateY(-94deg);opacity:0}}
+}
