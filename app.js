@@ -48,7 +48,7 @@ function sheetFace(markup,side){const face=document.createElement("div");face.cl
 function setTurning(on){
   const el=$("#book");if(!el)return;
   el.classList.toggle("turning",on);
-  if(on){el.setAttribute("aria-busy","true");el.querySelectorAll("input,button").forEach(x=>{if(!x.disabled){x.dataset.turnDisabled="1";x.disabled=true}});document.querySelectorAll(".book-controls button").forEach(x=>{if(!x.disabled){x.dataset.turnDisabled="1";x.disabled=true}})}
+  if(on){el.setAttribute("aria-busy","true");document.querySelectorAll("#main input,#main button,#nav button,#home").forEach(x=>{if(!x.disabled){x.dataset.turnDisabled="1";x.disabled=true}})}
   else{el.removeAttribute("aria-busy");document.querySelectorAll("[data-turn-disabled]").forEach(x=>{x.disabled=false;delete x.dataset.turnDisabled})}
 }
 async function turnLeaf({reverse=false,duration=480,front="",back="",under=null}={}){

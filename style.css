@@ -82,3 +82,7 @@ header{background:#191620e6;backdrop-filter:blur(5px)}
   .turn-layer{overflow:hidden}
   @keyframes leaf-mobile{0%{transform:perspective(700px) rotateY(0deg);opacity:1}46%{transform:perspective(700px) rotateY(-44deg) translateZ(18px) rotateZ(-1.1deg);opacity:1}85%{transform:perspective(700px) rotateY(-83deg) translateZ(6px);opacity:1}100%{transform:perspective(700px) rotateY(-95deg);opacity:0}}
 }
+/* Avoid double perspective stretching the page beyond the height of the book. */
+.book.turning{perspective:none}
+.turn-layer{perspective:3200px;perspective-origin:0% 50%}
+@media(max-width:680px){.turn-layer{perspective:none}}
